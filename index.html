@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="1枚の写真から、感動の物語を。AI技術が、止まったはずの時間に生命の息吹を吹き込み、あなたと大切な故人を再びつなぎます。">
+    <!-- ★ 更新確認用のタイトル -->
+    <title>【最新版】Life Photo - 1枚の写真から、感動の物語を</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px; 
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .font-serif {
+            font-family: 'Shippori Mincho', serif;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1500964757637-c85e8a162699?q=80&w=1800&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        :root {
+            --brand-pink: #EAA9A9;
+            --brand-dark: #5C5454;
+        }
+        .accent-pink { color: var(--brand-pink); }
+        .bg-accent-pink { background-color: var(--brand-pink); }
+        .border-accent-pink { border-color: var(--brand-pink); }
+        .ring-accent-pink:focus { --tw-ring-color: var(--brand-pink); }
+        .btn-primary { background-color: var(--brand-dark); }
+        .btn-primary:hover { background-color: #7a7171; }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--brand-pink);
+            margin: 20px auto 0;
+        }
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding-top: 7rem;
+                padding-bottom: 7rem;
+            }
+        }
+        .nav-link.active {
+            color: var(--brand-pink);
+            font-weight: 700;
+        }
+        /* ★ YouTubeのレスポンシブ対応 */
+        .aspect-w-16 {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        .aspect-w-16 iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-700">
+
+    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-left">
+                <div class="text-2xl md:text-3xl font-serif font-bold text-gray-800" style="color: #6b5555;">Life Photo</div>
+                <div class="text-xs text-gray-500 tracking-wider">記憶の中のあなたに逢える</div>
+            </a>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 text-gray-600">
+                <a href="#home" class="nav-link">トップページ</a>
+                <a href="#pricing" class="nav-link">料金プラン</a>
+                <a href="#gallery" class="nav-link">制作事例</a>
+                <a href="#faq" class="nav-link">よくあるご質問</a>
+                <a href="#submission" class="nav-link bg-green-500 text-white px-6 py-3 rounded-full hover:bg-green-600 transition shadow-lg text-sm font-bold">LINEで簡単相談</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md">
+            <a href="#home" class="block py-3 px-6 text-gray-700 hover:bg-stone-100 mobile-nav-link">トップページ</a>
+            <a href="#pricing" class="block py-3 px-6 text-gray-700 hover:bg-stone-100 mobile-nav-link">料金プラン</a>
+            <a href="#gallery" class="block py-3 px-6 text-gray-700 hover:bg-stone-100 mobile-nav-link">制作事例</a>
+            <a href="#faq" class="block py-3 px-6 text-gray-700 hover:bg-stone-100 mobile-nav-link">よくあるご質問</a>
+            <a href="#submission" class="block py-3 px-6 text-green-600 font-bold hover:bg-stone-100 mobile-nav-link">LINEで簡単相談</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative hero-bg h-screen flex items-center justify-center text-center">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <div class="relative z-10 p-8">
+                <h1 class="text-4xl md:text-6xl font-serif font-bold text-white leading-tight tracking-wider" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">1枚の写真から、<br>感動の物語を。</h1>
+                <p class="mt-8 text-base md:text-lg text-white/95 max-w-2xl mx-auto leading-loose" style="text-shadow: 0 1px 3px rgba(0,0,0,0.5);">AI技術が、止まったはずの時間に生命の息吹を吹き込み、<br>あなたと大切な故人を再びつなぎます。</p>
+                <a href="#submission" class="mt-12 inline-block bg-accent-pink text-white text-md md:text-lg font-bold px-10 py-3 md:px-12 md:py-4 rounded-full hover:opacity-90 transition-opacity transform hover:scale-105 shadow-xl">
+                    LINEで無料相談する
+                </a>
+            </div>
+        </section>
+
+        <!-- Empathy Section -->
+        <section id="empathy" class="section-padding bg-stone-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 section-title">こんな想いを、抱えていませんか？</h2>
+                <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <p class="text-lg font-bold text-gray-800">もう一度、あの人の笑顔が見たい</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">写真を見るだけでは、寂しさが募るばかり。動いている姿を、もう一度この目で見ることができたら…。</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <p class="text-lg font-bold text-gray-800">感謝の気持ちを、特別な形で伝えたい</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">葬儀や法要で、ありきたりではない、心からの感謝が伝わるものを贈りたい。</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <p class="text-lg font-bold text-gray-800">家族の記憶を、形として遺したい</p>
+                        <p class="mt-4 text-gray-600 leading-relaxed">大切な思い出が薄れてしまう前に、いつでも見返せる「生きた証」として、映像を遺しておきたい。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section id="solution" class="section-padding bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <p class="accent-pink font-bold text-lg">その想い、私たちがかたちにします</p>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-800 mt-4">Life Photoが選ばれる3つの理由</h2>
+                <div class="mt-16 md:mt-24 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 text-left">
+                    <div>
+                        <p class="text-5xl font-serif font-bold accent-pink">01.</p>
+                        <h3 class="text-xl md:text-2xl font-serif font-bold mt-4 text-gray-800">AIが実現する、感動の再会</h3>
+                        <p class="mt-4 text-gray-600 leading-loose">最新のAIが写真の表情を解析し、自然な動きを再現。さらに、お客様の思い出から感動的な物語を生成し、世界に一つの映像作品を創り上げます。</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-serif font-bold accent-pink">02.</p>
+                        <h3 class="text-xl md:text-2xl font-serif font-bold mt-4 text-gray-800">心に寄り添う、プロの演出</h3>
+                        <p class="mt-4 text-gray-600 leading-loose">AI技術だけではありません。経験豊富なクリエイターが、AIが生成した物語をもとに最適な音楽と演出で、感動を最大限に引き出します。</p>
+                    </div>
+                    <div>
+                        <p class="text-5xl font-serif font-bold accent-pink">03.</p>
+                        <h3 class="text-xl md:text-2xl font-serif font-bold mt-4 text-gray-800">想いを形にする、丁寧な対話</h3>
+                        <p class="mt-4 text-gray-600 leading-loose">私たちは、お客様との対話を何よりも大切にしています。ご納得いただけるまで、ご要望を丁寧にお伺いし、最高の作品を共に創り上げます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flow Section -->
+        <section id="flow" class="section-padding bg-stone-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 section-title">ご利用の流れ</h2>
+                <div class="mt-16 md:mt-24 max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center"><p class="text-5xl font-serif font-bold accent-pink">1</p><h3 class="text-lg font-bold mt-4 text-gray-800">ご相談</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">公式LINEからお気軽にご連絡ください。</p></div>
+                    <div class="text-center"><p class="text-5xl font-serif font-bold accent-pink">2</p><h3 class="text-lg font-bold mt-4 text-gray-800">ヒアリング</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">思い出やご要望を丁寧にお伺いします。</p></div>
+                    <div class="text-center"><p class="text-5xl font-serif font-bold accent-pink">3</p><h3 class="text-lg font-bold mt-4 text-gray-800">制作・ご確認</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">映像を制作し、内容をご確認いただきます。</p></div>
+                    <div class="text-center"><p class="text-5xl font-serif font-bold accent-pink">4</p><h3 class="text-lg font-bold mt-4 text-gray-800">ご納品</h3><p class="text-sm text-gray-600 mt-2 leading-relaxed">完成した作品をデータでお届けします。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="section-padding bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 section-title">料金プラン</h2>
+                <p class="mt-16 md:mt-20 text-gray-600 max-w-2xl mx-auto leading-relaxed">お客様の想いを大切に、心を込めて制作します。分かりやすいワンプランをご用意しました。</p>
+                <div class="mt-12 max-w-2xl mx-auto bg-stone-50 border border-stone-200 rounded-xl shadow-lg p-8 md:p-12 text-left">
+                    <h3 class="text-2xl font-serif font-bold text-center text-gray-800">基本プラン</h3>
+                    <div class="text-center my-8">
+                        <span class="text-5xl font-serif font-bold text-gray-900">50,000</span>
+                        <span class="text-xl text-gray-600">円</span>
+                        <span class="text-sm text-gray-500">(税込)</span>
+                    </div>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-green-500 mr-3">✔</span>
+                            <span>お写真10枚まで使用</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 mr-3">✔</span>
+                            <span>約5分のメモリアルムービー制作</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 mr-3">✔</span>
+                            <span>最適なBGM選定とプロによる編集</span>
+                        </li>
+                    </ul>
+                    <p class="mt-8 text-sm text-gray-600 text-center leading-relaxed">
+                        ※11枚以上のお写真をご希望の場合も、柔軟に対応可能です。LINEにてお気軽にご相談ください。
+                    </p>
+                    <div class="mt-10 text-center">
+                        <a href="#submission" class="inline-flex items-center justify-center w-full md:w-auto bg-green-500 text-white text-lg font-bold px-10 py-4 rounded-full hover:bg-green-600 transition-colors transform hover:scale-105 shadow-xl">
+                            <svg class="w-8 h-8 mr-3" viewBox="0 0 1024 1024" fill="currentColor"><path d="M791.8 493.2c0-47.2-12.8-90.2-36.3-126.3-23.5-36.1-56.3-63.5-95.8-80.1-39.5-16.6-84.2-25.2-132-25.2-47.2 0-91.3 8.6-130.8 25.2-39.5 16.6-72.3 44-95.8 80.1-23.5 36.1-36.3 79.1-36.3 126.3 0 32.3 6.9 63.5 20.2 92.4-2.8 22.4-11.3 53.5-25.2 90.8-13.9 37.2-31.1 74.5-50.9 110.6l-2.8 4.2c-1.4 2.8-1.4 5.6 0 8.5 1.4 2.8 4.2 4.2 7.1 4.2 2.8 0 5.6-1.4 7.1-4.2l1.4-2.8c1.4-1.4 1.4-2.8 1.4-4.2 0-1.4 0-4.2-1.4-5.6 0 0 33.9-62.1 69.2-125.1 35.3-63 48-87.5 48-87.5 31.1 21 66.4 32.5 104.5 32.5 47.2 0 91.3-8.6 130.8 25.2-39.5-16.6 72.3-44 95.8-80.1 23.5-36.1 36.3-79.1 36.3-126.3z m-123.7 49.4c-11.3 12.7-25.4 22.6-41.7 29.6-16.3 7.1-34.6 10.7-54.4 10.7-20.5 0-39.5-3.6-56.5-10.7-17-7.1-31.8-16.9-43.8-29.6-12-12.7-21.3-28.2-27.5-45.9-6.2-17.7-9.6-36.7-9.6-56.5 0-19.8 3.4-38.8 9.6-56.5s15.5-33.2 27.5-45.9c12-12.7 26.8-22.6 43.8-29.6 17-7.1 36-10.7 56.5-10.7 19.8 0 38.1 3.6 54.4 10.7 16.3 7.1 30.4 16.9 41.7 29.6 11.3 12.7 20.2 28.2 26.4 45.9 6.2 17.7 9.6 36.7 9.6 56.5 0 19.8-3.4 38.8-9.6 56.5-6.2 17.7-15.1 33.2-26.4 45.9z"></path><path d="M418.1 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6zM548.7 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6z"></path></svg>
+                            プランについて相談する
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section id="gallery" class="section-padding bg-stone-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 section-title">制作事例</h2>
+                <p class="mt-16 md:mt-20 text-gray-600 max-w-2xl mx-auto leading-relaxed">在りし日の面影が、温かい記憶とともに蘇ります。</p>
+                <!-- ★ 1つの動画のみ表示するように修正 -->
+                <div class="max-w-4xl mx-auto mt-12">
+                    <div>
+                        <div class="rounded-lg overflow-hidden shadow-2xl bg-black aspect-w-16 aspect-h-9">
+                            <!-- ★ YouTube URLを `youtube-nocookie.com` に変更 (GASエラー対策) -->
+                            <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/UiuLZX6liA4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p class="mt-6 text-xl font-serif font-bold text-gray-800">家族との温かい時間</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section-padding bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-gray-800 section-title">よくあるご質問</h2>
+                <div class="mt-16 md:mt-20 max-w-3xl mx-auto space-y-8">
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Q. どんな写真でも大丈夫ですか？</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">A. はい、多くのお写真に対応可能です。私たちは最新のAI技術を活用し、お写真に生命を吹き込みます。最高の仕上がりを実現するため、以下の点にご注意いただけますと幸いです。</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2 text-gray-600">
+                            <li><strong>お顔が正面を向いてはっきりと写っていること:</strong> AIが表情を正確に読み取るために最も重要です。</li>
+                            <li><strong>顔の一部が隠れていないこと:</strong> 手や物、濃い影などで顔が隠れていると、自然な動きを生成するのが難しくなる場合がございます。</li>
+                            <li><strong>高画質であること:</strong> お写真の解像度が高いほど、より滑らかで美しい映像に仕上がります。</li>
+                        </ul>
+                         <p class="mt-4 text-gray-600 leading-relaxed">古い白黒写真でも、ピントが合っていれば感動的な作品に生まれ変わりますので、まずはお気軽にご相談ください。</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Q. 納期はどのくらいですか？</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">A. 通常、お写真をお預かりしてから2週間〜1ヶ月ほどで納品となります。お急ぎの場合は、可能な限り対応いたしますので、ご相談ください。</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Q. 支払い方法は何がありますか？</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">A. 現在はPayPayと銀行振込に対応しています。各種他の決済方法も順次導入予定です。</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-800">Q. 写真はどのように提出するのですか？</h3>
+                        <p class="mt-2 text-gray-600 leading-relaxed">A. LINEにて簡単にお送りいただけます。以下のボタンから友達追加後、トーク画面よりお送りください。</p>
+                        <div class="mt-4">
+                            <a href="https://line.me/R/ti/p/@941uuhng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-green-500 text-white font-bold px-6 py-2 rounded-full hover:bg-green-600 transition-colors shadow">
+                                <svg class="w-6 h-6 mr-2" viewBox="0 0 1024 1024" fill="currentColor"><path d="M791.8 493.2c0-47.2-12.8-90.2-36.3-126.3-23.5-36.1-56.3-63.5-95.8-80.1-39.5-16.6-84.2-25.2-132-25.2-47.2 0-91.3 8.6-130.8 25.2-39.5 16.6-72.3 44-95.8 80.1-23.5 36.1-36.3 79.1-36.3 126.3 0 32.3 6.9 63.5 20.2 92.4-2.8 22.4-11.3 53.5-25.2 90.8-13.9 37.2-31.1 74.5-50.9 110.6l-2.8 4.2c-1.4 2.8-1.4 5.6 0 8.5 1.4 2.8 4.2 4.2 7.1 4.2 2.8 0 5.6-1.4 7.1-4.2l1.4-2.8c1.4-1.4 1.4-2.8 1.4-4.2 0-1.4 0-4.2-1.4-5.6 0 0 33.9-62.1 69.2-125.1 35.3-63 48-87.5 48-87.5 31.1 21 66.4 32.5 104.5 32.5 47.2 0 91.3-8.6 130.8 25.2-39.5-16.6 72.3-44 95.8-80.1 23.5-36.1 36.3-79.1 36.3-126.3z m-123.7 49.4c-11.3 12.7-25.4 22.6-41.7 29.6-16.3 7.1-34.6 10.7-54.4 10.7-20.5 0-39.5-3.6-56.5-10.7-17-7.1-31.8-16.9-43.8-29.6-12-12.7-21.3-28.2-27.5-45.9-6.2-17.7-9.6-36.7-9.6-56.5 0-19.8 3.4-38.8 9.6-56.5s15.5-33.2 27.5-45.9c12-12.7 26.8-22.6 43.8-29.6 17-7.1 36-10.7 56.5-10.7 19.8 0 38.1 3.6 54.4 10.7 16.3 7.1 30.4 16.9 41.7 29.6 11.3 12.7 20.2 28.2 26.4 45.9 6.2 17.7 9.6 36.7 9.6 56.5 0 19.8-3.4 38.8-9.6 56.5-6.2 17.7-15.1 33.2-26.4 45.9z"></path><path d="M418.1 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6zM548.7 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6z"></path></svg>
+                                    LINEで友達追加
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        
+        <!-- Submission Section -->
+        <section id="submission" class="section-padding bg-stone-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-800 section-title">LINEで簡単無料相談・お見積もり</h2>
+                <div class="max-w-3xl mx-auto mt-12 text-left space-y-6 text-gray-700">
+                    <p class="flex items-start"><span class="text-green-500 mr-3 text-2xl">✅</span> 1対1のプライベートなやり取りで安心</p>
+                    <p class="flex items-start"><span class="text-green-500 mr-3 text-2xl">✅</span> お持ちの写真が使えるか、すぐに相談できる</p>
+                    <p class="flex items-start"><span class="text-green-500 mr-3 text-2xl">✅</span> 担当者が直接、丁寧にご案内します</p>
+                </div>
+                <div class="mt-12">
+                    <a href="https://line.me/R/ti/p/@941uuhng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-green-500 text-white text-lg font-bold px-10 py-4 rounded-full hover:bg-green-600 transition-colors transform hover:scale-105 shadow-xl">
+                        <svg class="w-8 h-8 mr-3" viewBox="0 0 1024 1024" fill="currentColor"><path d="M791.8 493.2c0-47.2-12.8-90.2-36.3-126.3-23.5-36.1-56.3-63.5-95.8-80.1-39.5-16.6-84.2-25.2-132-25.2-47.2 0-91.3 8.6-130.8 25.2-39.5 16.6-72.3 44-95.8 80.1-23.5 36.1-36.3 79.1-36.3 126.3 0 32.3 6.9 63.5 20.2 92.4-2.8 22.4-11.3 53.5-25.2 90.8-13.9 37.2-31.1 74.5-50.9 110.6l-2.8 4.2c-1.4 2.8-1.4 5.6 0 8.5 1.4 2.8 4.2 4.2 7.1 4.2 2.8 0 5.6-1.4 7.1-4.2l1.4-2.8c1.4-1.4 1.4-2.8 1.4-4.2 0-1.4 0-4.2-1.4-5.6 0 0 33.9-62.1 69.2-125.1 35.3-63 48-87.5 48-87.5 31.1 21 66.4 32.5 104.5 32.5 47.2 0 91.3-8.6 130.8 25.2-39.5-16.6 72.3-44 95.8-80.1 23.5-36.1 36.3-79.1 36.3-126.3z m-123.7 49.4c-11.3 12.7-25.4 22.6-41.7 29.6-16.3 7.1-34.6 10.7-54.4 10.7-20.5 0-39.5-3.6-56.5-10.7-17-7.1-31.8-16.9-43.8-29.6-12-12.7-21.3-28.2-27.5-45.9-6.2-17.7-9.6-36.7-9.6-56.5 0-19.8 3.4-38.8 9.6-56.5s15.5-33.2 27.5-45.9c12-12.7 26.8-22.6 43.8-29.6 17-7.1 36-10.7 56.5-10.7 19.8 0 38.1 3.6 54.4 10.7 16.3 7.1 30.4 16.9 41.7 29.6 11.3 12.7 20.2 28.2 26.4 45.9 6.2 17.7 9.6 36.7 9.6 56.5 0 19.8-3.4 38.8-9.6 56.5-6.2 17.7-15.1 33.2-26.4 45.9z"></path><path d="M418.1 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6zM548.7 493.2c0-11.3 4.2-21.2 11.3-29.6 7.1-8.5 16.9-12.7 28.2-12.7s21.2 4.2 28.2 12.7c7.1 8.5 11.3 18.3 11.3 29.6 0 11.3-4.2 21.2-11.3 29.6-7.1 8.5-16.9 12.7-28.2 12.7s-21.2-4.2-28.2-12.7c-7.1-8.5-11.3-18.3-11.3-29.6z"></path></svg>
+                        LINEで友達追加
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Section -->
+        <section id="privacy-policy" class="section-padding bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-gray-800 section-title">プライバシーポリシー</h2>
+                <div class="mt-16 md:mt-20 max-w-4xl mx-auto text-left text-gray-700 space-y-8">
+                    <div>
+                        <p class="leading-relaxed">Senior&Co.（以下「当社」といいます。）は、当社が提供するAI動画制作サービス「Life Photo」（以下「本サービス」といいます。）における、お客様の個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下「本ポリシー」といいます。）を定めます。当社は、個人情報の保護に関する法律（以下「個人情報保護法」といいます。）その他の法令を遵守し、お客様のプライバシーを尊重し、個人情報を適切に取り扱います。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第1条（個人情報の定義）</h3>
+                        <p class="leading-relaxed">本ポリシーにおいて「個人情報」とは、個人情報保護法第2条第1項に定める個人情報をいい、生存する個人に関する情報であって、当該情報に含まれる氏名、生年月日その他の記述等により特定の個人を識別することができるもの（他の情報と容易に照合することができ、それにより特定の個人を識別することができることとなるものを含みます。）を指します。</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第2条（個人情報の取得方法）</h3>
+                        <p class="leading-relaxed">当社は、適法かつ公正な手段によって個人情報を取得します。本サービスにおいて、当社は以下の方法でお客様の個人情報を取得します。</p>
+                         <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li>パートナー（提携事業者）経由で提供される、当社所定のオンライン注文フォームへの入力</li>
+                            <li>お客様またはパートナーから、電子メール、電話、書面等によるお問い合わせやご連絡</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第3条（個人情報の利用目的）</h3>
+                        <p class="leading-relaxed">当社は、取得した個人情報を、以下の目的の達成に必要な範囲内で利用します。</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li>本サービスの提供、運営、および品質向上のため（ご提供いただいた故人様の肖像を含む写真データの加工、編集、および動画生成のためを含みます。）</li>
+                            <li>利用料金の請求、支払いに関する事務処理のため</li>
+                            <li>お客様からのお問い合わせ、ご相談、アフターサービスへの対応のため</li>
+                            <li>本サービスの利用規約に違反する行為への対応のため</li>
+                            <li>本サービスに関する規約、ポリシー等の変更などを通知するため</li>
+                            <li>当社の新サービス、キャンペーン等の案内のため（お客様が希望された場合に限ります。）</li>
+                            <li>個人を特定できない形での統計データを作成し、本サービスの改善やマーケティング活動に利用するため</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第4条（個人データの第三者提供）</h3>
+                         <p class="leading-relaxed">当社は、次に掲げる場合を除き、あらかじめお客様の同意を得ることなく、個人データを第三者に提供しません。</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li>法令に基づく場合</li>
+                            <li>人の生命、身体または財産の保護のために必要がある場合であって、本人の同意を得ることが困難であるとき</li>
+                            <li>公衆衛生の向上または児童の健全な育成の推進のために特に必要がある場合であって、本人の同意を得ることが困難であるとき</li>
+                            <li>国の機関もしくは地方公共団体またはその委託を受けた者が法令の定める事務を遂行することに対して協力する必要がある場合であって、本人の同意を得ることにより当該事務の遂行に支障を及ぼすおそれがあるとき</li>
+                            <li>本サービスの動画生成機能の実現のため、写真データ等を暗号化等の適切な保護措置を講じた上で、外部のAIサービス事業者へ提供する場合。この場合、当社は、当該事業者が十分なセキュリティ水準を維持していることを確認し、契約によって適切なデータ管理を義務付けます。</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第5条（安全管理措置）</h3>
+                         <p class="leading-relaxed">当社は、取り扱う個人データの漏えい、滅失またはき損の防止その他の個人データの安全管理のために、必要かつ適切な措置を講じます。当社が講じる安全管理措置には、主に以下の事項が含まれます。</p>
+                        <ul class="list-disc list-inside mt-4 space-y-2">
+                            <li>組織的安全管理措置： 個人情報保護に関する責任者を任命し、個人データの取扱いに関する規程を整備・運用します。</li>
+                            <li>人的安全管理措置： 従業者に対し、個人データの取扱いに関する教育・研修を定期的に実施し、秘密保持に関する誓約書を取得します。</li>
+                            <li>物理的安全管理措置： 個人データを取り扱う区域への入退室管理や、書類・機器等の盗難・紛失を防止するための措置を講じます。</li>
+                            <li>技術的安全管理措置： 個人データへのアクセス制御、不正アクセスを防止するためのファイアウォール設置、通信の暗号化等の措置を講じます。</li>
+                        </ul>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第6条（個人情報の開示、訂正、利用停止等）</h3>
+                         <p class="leading-relaxed">当社は、お客様本人から、個人情報保護法の定めに基づき個人情報の開示、訂正、追加、削除、利用停止、または消去（以下「開示等」といいます。）を求められたときは、本人確認を行った上で、遅滞なく対応します。ただし、個人情報保護法その他の法令により、当社が開示等の義務を負わない場合は、この限りではありません。</p>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第7条（プライバシーポリシーの変更）</h3>
+                         <p class="leading-relaxed">当社は、法令の改正、事業内容の変更等に応じて、本ポリシーの内容を改定することがあります。重要な変更がある場合には、当社ウェブサイト上でお知らせします。</p>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold mt-8 mb-4">第8条（お問い合わせ窓口）</h3>
+                         <p class="leading-relaxed">当社の個人情報の取扱いに関するご質問、苦情、その他のお問い合わせは、以下の窓口までお願いいたします。</p>
+                         <p class="mt-4">Senior&Co. 個人情報取扱担当窓口<br>メールアドレス：tls@seniorand.com</p>
+                    </div>
+                     <div class="mt-12 text-right">
+                         <p>制定日：2025年9月9日</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-left">
+                <div class="lg:col-span-1">
+                    <h3 class="text-3xl font-serif font-bold mb-2" style="color: #EAA9A9;">Life Photo</h3>
+                    <p class="text-slate-400 text-sm tracking-wider">記憶の中のあなたに逢える</p>
+                </div>
+                <div class="lg:col-span-1">
+                    <h4 class="font-bold mb-6 text-xl text-white">企業情報</h4>
+                    <div class="text-slate-300 space-y-4 leading-relaxed">
+                        <p><strong>メール:</strong><br><a href="mailto:tls@seniorand.com" class="hover:text-white transition">tls@seniorand.com</a></p>
+                        <p><strong>電話番号:</strong><br>070-8463-7030</p>
+                        <p><strong>住所:</strong><br>〒600-8427 京都市下京区玉津島町294</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-1">
+                    <h4 class="font-bold mb-6 text-xl text-white">アクセス</h4>
+                    <div class="rounded-lg overflow-hidden shadow-lg">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3268.121321798101!2d135.7553583152404!3d35.0041869803581!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001089628cc80cf%3A0x25a07a38f296504b!2z44CSNjAwLTg0Mjcg5Lqs6YO95bqc5Lqs6YO95biC5LiL5Lqs5Y245Yy6546J5rSl5bO255S677yS77yZ77yU!5e0!3m2!1sja!2sjp!4v1663000000000!5m2!1sja!2sjp" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                     <p class="text-slate-300 leading-relaxed mt-4 text-sm">市営地下鉄烏丸線 四条駅 / 阪急京都本線 烏丸駅より徒歩5分</p>
+                </div>
+            </div>
+            <div class="mt-20 border-t border-slate-700 pt-10 text-center text-sm text-slate-500">
+                 <p><a href="#privacy-policy" class="hover:text-white transition">プライバシーポリシー</a> | 特定商取引法に基づく表記</p>
+                 <p class="mt-4">&copy; 2025 Life Photo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section[id]');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            // --- Intersection Observer for active nav link ---
+            // This part highlights the nav link corresponding to the section currently in view.
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        // For desktop links
+                        document.querySelectorAll('.nav-link').forEach((link) => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                         // For mobile links
+                        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                           link.classList.remove('font-bold', 'text-gray-900'); // Remove active style
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('font-bold', 'text-gray-900'); // Add active style
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px' }); // Trigger when section is in the middle of the viewport
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Mobile menu toggle ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Close mobile menu when a link is clicked ---
+            const closeMenu = () => {
+                mobileMenu.classList.add('hidden');
+            }
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+            // ★ Close menu on desktop link click as well (for consistency, though menu is hidden)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                // We don't strictly need this for desktop, but good practice
+                // if layout changes. Main functionality is in mobileNavLinks.
+                link.addEventListener('click', () => {
+                    // This primarily helps if the nav structure was reused
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
